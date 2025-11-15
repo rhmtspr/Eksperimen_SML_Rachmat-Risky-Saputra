@@ -94,6 +94,7 @@ def preprocess_pipeline(input_path, output_dir):
     print("Pisahkan fitur dan target...")
     X = clean_df.drop(["class"], axis=1)
     y = clean_df["class"].values
+    feature_names = X.columns
 
     print("Menyeimbangkan data dengan SMOTE...")
     X_res, y_res = balance_data(X, y)
@@ -106,9 +107,12 @@ def preprocess_pipeline(input_path, output_dir):
     print("Melakukan scaling pada fitur...")
     X_train_scaled, X_test_scaled = scale_data(X_train, X_test)
 
-    # Simpan hasil ke file CSV
-    pd.DataFrame(X_train_scaled).to_csv(f"{output_dir}/X_train.csv", index=False)
-    pd.DataFrame(X_test_scaled).to_csv(f"{output_dir}/X_test.csv", index=False)
+    pd.DataFrame(X_train_scaled, columns=feature_names).to_csv(
+        f"{output_dir}/X_train.csv", index=False
+    )
+    pd.DataFrame(X_test_scaled, columns=feature_names).to_csv(
+        f"{output_dir}/X_test.csv", index=False
+    )
     pd.DataFrame(y_train, columns=["class"]).to_csv(
         f"{output_dir}/y_train.csv", index=False
     )
